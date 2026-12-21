@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Tools Analisa Saringan — Gradasi Agregat V6.5 – Bina Marga 2025</title>
-<script src="xlsx.full.min.js"></script>
+<script defer src="xlsx.full.min.js"></script>
 <style>
 :root{--bg:#f3f4f6;--card:#fff;--tx:#1f2937;--mut:#6b7280;--bd:#d1d5db;--ac:#1d4ed8;--ok:#047857;--no:#b91c1c;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#111827;--card:#1f2937;--tx:#e5e7eb;--mut:#9ca3af;--bd:#374151;--ac:#60a5fa;--ok:#34d399;--no:#f87171;color-scheme:dark}}
@@ -217,8 +217,8 @@ svg text{font-family:Arial,sans-serif}
   <button class="pri print-submit" id="printNow" type="button">Cetak / Simpan PDF</button>
   <p class="hint">Format A4 potret, satu lembar untuk laporan standar. Pilih A4, skala 100% dan margin Default. Jika URL, tanggal atau nomor halaman browser masih muncul, matikan Headers and footers (Header dan footer) di Setelan lainnya.</p>
  </div></details>
- <details class="card menu-panel"><summary>1. Jenis material</summary><div class="menu-content">
-  <label for="tabs">Pilih jenis material<select id="tabs"></select></label>
+ <details class="card menu-panel" open><summary>1. Jenis material</summary><div class="menu-content">
+  <label for="tabs">Pilih jenis material<select id="tabs" aria-label="Pilih jenis material"><optgroup label="Lapis Fondasi Agregat"><option value="A">LFA Kelas A</option><option value="B">LFA Kelas B</option><option value="S">LFA Kelas S</option><option value="C">LFA Kelas C</option></optgroup><optgroup label="Campuran Aspal (AC / HRS / SMA)"><option value="AC-WC">AC-WC</option><option value="AC-BC">AC-BC</option><option value="AC-Base">AC-Base</option><option value="HRS-WC">HRS-WC</option><option value="HRS-Base">HRS-Base</option><option value="SMA Tipis">SMA Tipis</option><option value="SMA Halus">SMA Halus</option><option value="SMA Kasar">SMA Kasar</option></optgroup><optgroup label="LAPEN"><option value="LP0">LAPEN Pokok 9–12 cm</option><option value="LP1">LAPEN Pokok 7–10 cm</option><option value="LP2">LAPEN Pokok 5–8 cm</option><option value="LP3">LAPEN Pokok 4–5 cm</option><option value="LK0">LAPEN Pengunci 9–12 cm</option><option value="LK1">LAPEN Pengunci 7–10 cm</option><option value="LK2">LAPEN Pengunci 5–8 cm</option><option value="LK3">LAPEN Pengunci 4–5 cm</option><option value="LT">LAPEN Penutup</option></optgroup><optgroup label="Sirtu dan Timbunan"><option value="SI">Sirtu</option><option value="T">Timbunan Pilihan</option><option value="TB">Timbunan Biasa</option></optgroup></select></label>
   <p class="hint" id="specNote"></p><p class="hint">Mengganti material akan mengosongkan data penimbangan sebelumnya.</p><p class="hint"><a href="https://binamarga.pu.go.id/index.php/nspk/detail/spesifikasi-umum-2025-untuk-pekerjaan-konstruksi-jalan-dan-jembatan" target="_blank" rel="noopener">Dokumen resmi SE 07/SE/Db/2025</a>. Isi 0 untuk ayakan tanpa berat tertahan. Pergantian material mengosongkan data uji.</p>
  </div></details>
  <details class="card menu-panel"><summary>2. Impor file Excel</summary><div class="menu-content">
@@ -313,7 +313,7 @@ const saveKop=()=>{try{localStorage.setItem(LS,JSON.stringify(kop))}catch(e){}};
 function build(){
  const S=SP[cls];LIM[cls]=LIM[cls]||S.s.map(r=>[r[2],r[3]]);
  $('tb').innerHTML=S.s.map((r,i)=>{const l=LIM[cls][i];
-  return `<tr><td>${i+1}</td><td>${r[1]}</td><td>${r[0]}</td><td><input data-w="${i}" inputmode="decimal" value="${W[r[0]]??''}"></td><td class="n" id="rt${i}"></td><td class="n" id="rk${i}"></td><td class="n" id="rl${i}"></td><td><input class="lm" data-lo="${i}" value="${l[0]??''}"></td><td><input class="lm" data-hi="${i}" value="${l[1]??''}"></td><td id="st${i}"></td></tr>`}).join('');
+  return `<tr><td>${i+1}</td><td>${r[1]}</td><td>${r[0]}</td><td><input data-w="${i}" inputmode="decimal" value="${(W[r[0]]==null?'':W[r[0]])}"></td><td class="n" id="rt${i}"></td><td class="n" id="rk${i}"></td><td class="n" id="rl${i}"></td><td><input class="lm" data-lo="${i}" value="${(l[0]==null?'':l[0])}"></td><td><input class="lm" data-hi="${i}" value="${(l[1]==null?'':l[1])}"></td><td id="st${i}"></td></tr>`}).join('');
  $('tb').querySelectorAll('input').forEach(e=>e.addEventListener('input',calc));
  $('tabs').value=cls;
  $('specNote').textContent=(S.note?S.note+' ':'')+'Acuan: '+S.ref+'.';
@@ -461,8 +461,6 @@ function clearTare(){ $('tare').value=''; $('gross').value=''; }
 ['tare','gross','wa'].forEach(id=>$(id).addEventListener('input',calc));
 
 /* ---------- aksi ---------- */
-const materialGroups=[['Lapis Fondasi Agregat',['A','B','S','C']],['Campuran Aspal (AC / HRS / SMA)',Object.keys(SP).filter(c=>/^(AC-|HRS-|SMA )/.test(c))],['LAPEN',Object.keys(SP).filter(c=>/^(LP|LK|LT)/.test(c))],['Sirtu dan Timbunan',['SI','T','TB']]];
-$('tabs').innerHTML=materialGroups.map(([label,keys])=>`<optgroup label="${label}">${keys.map(c=>`<option value="${c}">${SP[c].tab}</option>`).join('')}</optgroup>`).join('');
 $('tabs').addEventListener('change',e=>{const c=e.target.value;if(SP[c]&&c!==cls){cls=c;W={};clearTare();$('wa').value='';build()}});
 $('bReset').addEventListener('click',()=>{LIM[cls]=null;build()});
 $('bClear').addEventListener('click',()=>{W={};clearTare();$('wa').value='';build()});
@@ -493,13 +491,13 @@ window.addEventListener('afterprint',refreshChartSize);
    const saved = JSON.parse(localStorage.getItem(storageKey) || 'null');
    if (!saved) return;
    options.forEach(input => {
-    const value = saved.parts?.[input.dataset.printOption];
+    const value = (saved.parts && saved.parts[input.dataset.printOption]);
     if (typeof value === 'boolean') input.checked = value;
    });
    if (typeof saved.preview === 'boolean') preview.checked = saved.preview;
    if (typeof saved.header === 'string') header.value = saved.header;
    if (typeof saved.footer === 'string') footer.value = saved.footer;
-   Object.keys(layout).forEach(id => {if (typeof saved.layout?.[id] === 'number' && Number.isFinite(saved.layout[id])) get(id).value = saved.layout[id];});
+   Object.keys(layout).forEach(id => {if (typeof (saved.layout && saved.layout[id]) === 'number' && Number.isFinite(saved.layout[id])) get(id).value = saved.layout[id];});
    if (typeof saved.fitA4 === 'boolean') fit.checked = saved.fitA4;
   } catch (_) { /* Tetap bekerja jika penyimpanan browser diblokir. */ }
  }
