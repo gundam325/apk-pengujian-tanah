@@ -23,6 +23,9 @@ jobs:
           java-version: '17'
 
       - name: Setup Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Install Android SDK Packages
         run: |
           sdkmanager "platforms;android-35" "build-tools;35.0.0"
 
@@ -33,6 +36,7 @@ jobs:
 
       - name: Download XLSX Library
         run: |
+          mkdir -p app/src/main/assets
           curl --fail --retry 3 -L https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js -o app/src/main/assets/xlsx.full.min.js
 
       - name: Build APK
