@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Form Kalibrasi Berat Isi Pasir</title>
+
+<style>
+:root{--bg:#f3f4f6;--card:#fff;--tx:#1f2937;--mut:#6b7280;--bd:#d1d5db;--ac:#1d4ed8;--ok:#047857;--no:#b91c1c;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#111827;--card:#1f2937;--tx:#e5e7eb;--mut:#9ca3af;--bd:#374151;--ac:#60a5fa;--ok:#34d399;--no:#f87171;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#111827;--card:#1f2937;--tx:#e5e7eb;--mut:#9ca3af;--bd:#374151;--ac:#60a5fa;--ok:#34d399;--no:#f87171;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:14px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+header.top{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center;padding:14px 18px}
+header h1{margin:0;font-size:20px}header p{margin:2px 0 0;color:var(--mut);font-size:12.5px}
+.grid{display:grid;grid-template-columns:340px minmax(0,1fr);gap:14px;padding:0 18px 24px;align-items:start}
+@media(max-width:900px){.grid{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:12px 14px;margin-bottom:12px}
+.card h2{margin:0 0 8px;font-size:14px}
+label{display:block;font-size:12px;color:var(--mut);margin-bottom:7px}
+.card input[type=text],.card textarea,.card select{width:100%;margin-top:2px;padding:6px 8px;border:1px solid var(--bd);border-radius:6px;background:var(--bg);color:var(--tx);font:inherit}
+button{font:inherit;padding:7px 12px;border:1px solid var(--bd);border-radius:7px;background:var(--card);color:var(--tx);cursor:pointer}
+button.pri{background:var(--ac);border-color:var(--ac);color:#fff}
+.tabs{display:flex;gap:6px;flex-wrap:wrap}.tabs button.on{background:var(--ac);color:#fff;border-color:var(--ac)}
+.hint{font-size:12px;color:var(--mut);margin:4px 0 0}.msg{font-size:12.5px;margin-top:6px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.logos img{max-height:46px;display:block;margin:4px 0}
+/* ===== lembar laporan ===== */
+.sheet{background:#fff;color:#111;border:1px solid var(--bd);border-radius:6px;padding:16px 18px;max-width:210mm;margin:0 auto;font-size:11.5px;overflow-x:auto}
+.kop{display:grid;grid-template-columns:70px 1fr 70px;gap:8px;align-items:center;border-bottom:3px double #111;padding-bottom:6px;text-align:center}
+.kop img{max-width:66px;max-height:66px;margin:auto}.kop b{display:block;font-size:12.5px;line-height:1.3}.kop span{font-size:10.5px;white-space:pre-line}
+.ttl{text-align:center;margin:10px 0 8px}.ttl b{font-size:14px;display:block}.ttl span{font-size:11px}
+table{border-collapse:collapse;width:100%}
+.meta td{padding:1px 4px;border:0;font-size:11.5px}.meta td:first-child{width:120px}.meta td:nth-child(2){width:10px}
+.dt th,.dt td{border:1px solid #444;padding:2px 4px;text-align:center;font-size:11px}.dt th{background:#e5e7eb}.dt td.n{text-align:right}
+.dt input{width:100%;border:1px solid #bbb;border-radius:3px;padding:1px 3px;text-align:right;font:inherit;background:#fffef2;color:#111}
+.dt .lm{width:46px}
+.ok{color:#047857;font-weight:700}.no{color:#b91c1c;font-weight:700}.na{color:#6b7280}
+.rek{border:1px solid #444;padding:8px 10px;margin-top:10px}.rek h3{margin:0 0 4px;font-size:12.5px}
+.ban{padding:5px 8px;font-weight:700;text-align:center;border:2px solid;margin:6px 0}
+.ban.ok{border-color:#047857;background:#ecfdf5}.ban.no{border-color:#b91c1c;background:#fef2f2}
+/* Tanda tangan: pusat kolom kiri dan kanan, bukan tepi halaman. */
+.sig{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0;margin-top:14px;font-size:11.5px;break-inside:avoid;text-align:center}
+.sig-block{display:grid;grid-template-rows:auto minmax(2.7em,auto) 46px auto;align-items:start;min-width:0;padding:0 8px;overflow-wrap:anywhere}
+.sig-heading{font-weight:600}
+.sig-role,.sig-name{text-align:center}
+.sig-name{font-weight:600;justify-self:center;width:fit-content;min-width: min(180px,100%);max-width:100%;padding:0 6px 2px;border-bottom:1px solid #111}
+svg text{font-family:Arial,sans-serif}
+
+/* Pengaturan dan komponen tambahan */
+[hidden]{display:none!important}
+.print-options{min-width:0;margin:10px 0;padding:7px 9px 3px;border:1px solid var(--bd);border-radius:6px}
+.print-options legend{font-size:12px;font-weight:700;color:var(--tx);padding:0 4px}
+.print-options label,.preview-option{display:flex;align-items:flex-start;gap:7px;color:var(--tx);line-height:1.4}
+.print-options input[type=checkbox],.preview-option input{margin:2px 0 0;accent-color:var(--ac);flex:none}
+.print-options .print-note-input{display:block;color:var(--mut);margin-left:20px}
+.print-actions{display:flex;gap:6px;flex-wrap:wrap;margin:9px 0}
+.print-submit{width:100%}
+.report-note{white-space:pre-wrap;overflow-wrap:anywhere;font-size:11px;margin:8px 0;padding:5px 7px;border:1px solid #aaa}
+.weight-initial{width:110px;border:1px solid #bbb;border-radius:3px;background:#fffef2;color:#111;padding:1px 4px;font:inherit}
+.report-table{margin-top:8px}
+.dt .align-left{text-align:left}
+#chk{color:#555}#chk.weight-warning{color:#b91c1c}
+#chart{margin-top:10px}.gradation-svg{background:#fff;max-width:100%;display:block}
+.fail-list{margin:2px 0 0 16px;padding:0}.conclusion{margin-top:4px}
+#rekDetail:empty{display:none}
+
+/* V5: pengaturan ukuran dan jarak laporan (satuan fisik untuk cetak). */
+.sheet{--chart-width:100%;--chart-height:75mm;--signature-gap:3mm;--signature-space:11mm}
+.layout-options .layout-range{display:block;margin:8px 0 10px}
+.layout-range span{display:flex;justify-content:space-between;gap:6px;align-items:baseline}
+.layout-range output{font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums}
+.layout-range input{display:block;width:100%;margin:5px 0 0;accent-color:var(--ac)}
+#resetLayout{margin:8px 0 4px;width:100%}
+#chart{width:var(--chart-width);height:var(--chart-height);margin-left:auto;margin-right:auto}
+.gradation-svg{width:100%;height:100%;max-height:none}
+.sig{margin-top:var(--signature-gap)}
+.sig-block{grid-template-rows:auto minmax(2.7em,auto) var(--signature-space) auto}
+
+</style>
+<style>
+/* Pilihan pratinjau layar; tidak mengubah data pengujian. */
+@media screen{
+#sheet.preview-print.hide-kop [data-print-part="kop"],
+#sheet.preview-print.hide-judul [data-print-part="judul"],
+#sheet.preview-print.hide-acuan [data-print-part="acuan"],
+#sheet.preview-print.hide-header-note [data-print-part="header-note"],
+#sheet.preview-print.hide-grafik [data-print-part="grafik"],
+#sheet.preview-print.hide-rekap [data-print-part="rekap"],
+#sheet.preview-print.hide-detail [data-print-part="detail"],
+#sheet.preview-print.hide-catatan [data-print-part="catatan"],
+#sheet.preview-print.hide-footer-note [data-print-part="footer-note"],
+#sheet.preview-print.hide-ttd [data-print-part="ttd"],
+#sheet.preview-print.hide-judul.hide-acuan #printTitle,
+#sheet.preview-print.hide-rekap.hide-detail #rek,
+#sheet.preview-print.hide-rekap #rek:has(#rekDetail:empty){display:none!important}
+}
+
+/* Cetak A4 dan ekspor PDF melalui dialog browser. */
+/* Margin halaman nol mengurangi header/footer otomatis Chromium.
+   Ruang aman printer dibuat sebagai padding laporan, bukan margin @page. */
+@page{size:A4 portrait;margin:0}
+@media print{
+ html,body{background:#fff!important;margin:0;padding:0;color:#111;color-scheme:light}
+ :root{padding:0}
+ .noprint{display:none!important}
+ .grid{display:block;padding:0}
+ .sheet{border:0;padding:8mm 12mm;max-width:none;width:100%;overflow:visible;font:11px/1.25 Arial,sans-serif;margin:0;border-radius:0}
+ .kop{grid-template-columns:16mm minmax(0,1fr) 16mm;gap:2mm;padding-bottom:2mm}
+ .kop img{max-width:16mm;max-height:16mm}
+ .kop b{font-size:12px;line-height:1.2}.kop span{font-size:10px}
+ .ttl{margin:2.5mm 0 2mm}.ttl b{font-size:13px}.ttl span{font-size:10px}
+ .meta{table-layout:fixed}.meta td{font-size:11px;padding:0 3px;overflow-wrap:anywhere}
+ .meta td:first-child{width:34mm}.meta td:nth-child(2){width:3mm}
+ .report-table{margin-top:2mm;table-layout:fixed}
+ .dt th,.dt td{font-size:10px;padding:1px 3px;line-height:1.2;overflow-wrap:anywhere}
+ .dt .lm{width:100%}
+ .col-no{width:5%}.col-inch,.col-mm,.col-passing{width:9%}
+ .col-weight{width:12%}.col-retained{width:10%}.col-cumulative{width:13%}
+ .col-limit{width:8%}.col-status{width:17%}
+ .dt tbody td:last-child{white-space:normal}
+ .dt input{height:auto;line-height:1.2;font-size:10px}
+ #chart{margin-top:2mm;width:var(--chart-width);height:var(--chart-height)}.gradation-svg{width:100%;height:100%;max-height:none;margin:0 auto}
+ .rek{margin-top:2mm;padding:2mm;font-size:10.5px;overflow-wrap:anywhere}
+ .rek h3{font-size:11.5px;margin-bottom:1mm}
+ .ban{margin:1mm 0;padding:1mm 2mm}
+ .fail-list{margin-top:1mm;margin-bottom:0;columns:2;column-gap:5mm}
+ .fail-list li{break-inside:avoid}
+ .conclusion{margin-top:1mm}
+ .report-note{margin:1.5mm 0;padding:1mm 2mm;font-size:10.5px}
+ .sig{margin-top:var(--signature-gap);font-size:11px;gap:0;text-align:center}
+ .sig-block{grid-template-rows:auto minmax(2em,auto) var(--signature-space) auto;padding:0 3mm;text-align:center}
+ .sig-role,.sig-name,.sig-heading{text-align:center}
+ .dt input,.weight-initial{border:0;background:transparent;padding:0;color:#111;outline:none!important;box-shadow:none!important}
+ .kop,.ttl,.meta tr,.dt tr,.rek,.sig,.report-note,#chart{break-inside:avoid;page-break-inside:avoid}
+ .dt thead{display:table-header-group}
+ .dt tfoot{display:table-row-group}
+ *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ #sheet.hide-kop [data-print-part="kop"],
+ #sheet.hide-judul [data-print-part="judul"],
+ #sheet.hide-acuan [data-print-part="acuan"],
+ #sheet.hide-header-note [data-print-part="header-note"],
+ #sheet.hide-grafik [data-print-part="grafik"],
+ #sheet.hide-rekap [data-print-part="rekap"],
+ #sheet.hide-detail [data-print-part="detail"],
+ #sheet.hide-catatan [data-print-part="catatan"],
+ #sheet.hide-footer-note [data-print-part="footer-note"],
+ #sheet.hide-ttd [data-print-part="ttd"],
+ #sheet.hide-judul.hide-acuan #printTitle,
+ #sheet.hide-rekap.hide-detail #rek,
+ #sheet.hide-rekap #rek:has(#rekDetail:empty){display:none!important}
+}
+
+/* Menyisakan ruang untuk semua bagian lain; hanya grafik yang boleh menyusut. */
+@media print{
+ #sheet.fit-a4{display:flex;flex-direction:column;height:296mm;align-items:stretch}
+ #sheet.fit-a4 > *{flex:0 0 auto}
+ #sheet.fit-a4 > #chart{flex:0 1 var(--chart-height);min-height:45mm}
+}
+
+</style>
+<style>.report-table{table-layout:fixed}.report-table th:first-child{width:5%}.report-table th:nth-child(3){width:9%}.report-table th:nth-child(n+4){width:12%}.report-table input{min-width:0}.report-table th input{text-align:center}</style>
+<style>
+/* V4: perataan konsisten pada layar dan cetak */
+#sheet .report-table th:nth-child(n+4), #sheet .report-table td:nth-child(n+4){text-align:center;vertical-align:middle;}
+#sheet .report-table input[data-point], #sheet .report-table input[data-name]{display:block;box-sizing:border-box;width:100%;min-width:0;margin:0 auto;text-align:center;vertical-align:middle;padding:2px 3px;}
+#sheet .report-table td:nth-child(n+4) span{display:block;text-align:center;}
+@media print{#sheet .report-table input[data-point], #sheet .report-table input[data-name]{border:0;background:transparent;padding:0;text-align:center;margin:0 auto;}}
+</style>
+<style>#labNote { white-space: pre-line; text-align: left; line-height: 1.45; } @media print { #labNote { white-space: pre-line; text-align: left; } }</style>
+<style>#chart{display:none!important}.dt input{text-align:center!important;width:100%;box-sizing:border-box}.dt td,.dt th{vertical-align:middle;text-align:center}.dt td.align-left{text-align:left}.report-table{table-layout:fixed}.report-table th:first-child{width:6%}.report-table th:nth-child(3){width:10%}@media print{.dt input{border:0!important;background:transparent!important;text-align:center!important}}</style><style>
+.meta [contenteditable]{display:block;min-height:1.3em;outline:none;white-space:pre-wrap;overflow-wrap:anywhere}
+.meta .editable-value:empty:before{content:'……………………';color:#777;pointer-events:none}
+@media screen{.meta [contenteditable]:hover,.meta [contenteditable]:focus{background:#fffef2;box-shadow:inset 0 -1px #aaa}}
+@media print{.meta [contenteditable]{background:transparent!important;box-shadow:none!important;outline:none!important}}
+</style></head>
+<body>
+<header class="top noprint">
+ <div><h1>Form Kalibrasi Berat Isi Pasir</h1>
+ <p>Pengujian kepadatan tanah di lapangan · SNI 2828:2011 · berjalan di browser</p></div>
+ <div><button class="pri" id="bPrint" type="button">Cetak laporan</button> <button id="bTheme" type="button">Ganti tema</button></div>
+</header>
+
+<main class="grid">
+<aside class="noprint">
+ <section class="card" id="printOptions"><h2>Pengaturan cetak</h2>
+  <p class="hint">Centang bagian yang ingin ditampilkan pada hasil cetak atau PDF. Tabel dan perhitungan utama tetap tersedia.</p>
+  <fieldset class="print-options"><legend>Header laporan</legend>
+   <label><input type="checkbox" data-print-option="kop" checked> Kop / logo instansi</label>
+   <label><input type="checkbox" data-print-option="judul" checked> Judul laporan</label>
+   <label><input type="checkbox" data-print-option="acuan" checked> Acuan pengujian</label>
+   <label><input type="checkbox" data-print-option="header-note" checked> Keterangan tambahan header</label>
+   <label class="print-note-input">Teks header (opsional)<textarea id="printHeaderNote" rows="2" placeholder="Contoh: Nomor dokumen / revisi"></textarea></label>
+  </fieldset>
+  <fieldset class="print-options"><legend>Isi laporan</legend>
+   
+   <label><input type="checkbox" data-print-option="rekap" checked> Rekapitulasi dan status akhir</label>
+   <label><input type="checkbox" data-print-option="detail" checked> Keterangan rekap / kesimpulan</label>
+   <label><input type="checkbox" data-print-option="catatan" checked> Catatan validasi data</label>
+  </fieldset>
+  <fieldset class="print-options"><legend>Footer laporan</legend>
+   <label><input type="checkbox" data-print-option="footer-note" checked> Keterangan tambahan footer</label>
+   <label class="print-note-input">Teks footer (opsional)<textarea id="printFooterNote" rows="2" placeholder="Contoh: Catatan administrasi"></textarea></label>
+   <label><input type="checkbox" data-print-option="ttd" checked> Nama dan tanda tangan</label>
+  </fieldset>
+  <div hidden><input id="chartWidth" value="100"><output id="chartWidthValue"></output><input id="chartHeight" value="45"><output id="chartHeightValue"></output></div><fieldset class="print-options layout-options"><legend>Jarak tanda tangan</legend>
+   
+   
+   <label class="layout-range" for="signatureGap"><span>Jarak sebelum blok tanda tangan <output id="signatureGapValue" for="signatureGap">3 mm</output></span><input type="range" id="signatureGap" min="0" max="25" step="1" value="3"></label>
+   <label class="layout-range" for="signatureSpace"><span>Ruang kosong sebelum nama <output id="signatureSpaceValue" for="signatureSpace">11 mm</output></span><input type="range" id="signatureSpace" min="5" max="35" step="1" value="11"></label>
+   <label><input type="checkbox" id="fitA4" checked> Sesuaikan lembar A4</label>
+   
+   <button type="button" id="resetLayout">Reset ukuran dan jarak</button>
+  </fieldset>
+  <label class="preview-option"><input type="checkbox" id="printPreview" checked> Terapkan pilihan pada pratinjau layar</label>
+  <div class="print-actions"><button type="button" id="printAll">Tampilkan semua</button><button type="button" id="printMinimal">Laporan ringkas</button></div>
+  <button class="pri print-submit" id="printNow" type="button">Cetak / Simpan PDF</button>
+  <p class="hint">Format A4 potret, satu lembar untuk laporan standar. Pilih A4, skala 100% dan margin Default. Jika URL, tanggal atau nomor halaman browser masih muncul, matikan Headers and footers (Header dan footer) di Setelan lainnya.</p>
+ </section>
+ <section class="card"><h2>1. Kalibrasi pasir</h2><p>Isi massa dan volume pada tabel. Gunakan pasir kering dan alat yang sama dengan pengujian lapangan.</p><label>Nomor alat / lot pasir<input id="alat" type="text"></label><label>Catatan kalibrasi<textarea id="note"></textarea></label></section><section class="card"><h2>2. Identitas kalibrasi</h2>
+  <label>No. laboratorium<input type="text" id="i_lab"></label>
+  <label>Jenis sampel<input type="text" id="i_jenis"></label>
+  <div class="two"><label>Lokasi kalibrasi<input type="text" id="i_terima"></label><label>Tgl uji<input type="text" id="i_uji"></label></div>
+  <label>Proyek / pekerjaan<input type="text" id="i_proyek"></label>
+  <label>Nama teknisi<input type="text" id="i_tek"></label>
+  <label>Nama koordinator<input type="text" id="i_koor"></label>
+  <label>Jabatan pemeriksa<input type="text" id="i_jab" value="Koordinator Teknis Lab. Tanah"></label>
+ </section>
+ <section class="card"><h2>3. Kop laporan</h2>
+  <label>Nama instansi — baris 1<input type="text" id="k_n1"></label>
+  <label>Nama instansi — baris 2<input type="text" id="k_n2"></label>
+  <label>Nama instansi — baris 3<input type="text" id="k_n3"></label>
+  <label>Alamat / kontak<textarea id="k_al" rows="2"></textarea></label>
+  <div class="two logos">
+   <div><label>Logo kiri<input type="file" id="k_fL" accept="image/*"></label><img id="k_pL" alt="" hidden><button id="k_dL" type="button" hidden>Hapus</button></div>
+   <div><label>Logo kanan<input type="file" id="k_fR" accept="image/*"></label><img id="k_pR" alt="" hidden><button id="k_dR" type="button" hidden>Hapus</button></div>
+  </div>
+  <p class="hint">Pengaturan kop tersimpan di browser ini.</p>
+ </section>
+ <button id="bReset" type="button">Reset catatan</button> <button id="bClear" type="button">Kosongkan data uji</button>
+</aside>
+
+<section class="sheet" id="sheet">
+ <div class="kop" data-print-part="kop">
+  <div><img id="r_L" alt="" hidden></div>
+  <div><b id="r_n1"></b><b id="r_n2"></b><b id="r_n3"></b><span id="r_al"></span></div>
+  <div><img id="r_R" alt="" hidden></div>
+ </div>
+ <div class="ttl" id="printTitle"><b data-print-part="judul">KALIBRASI BERAT ISI PASIR (γd) – SAND CONE</b><span id="r_mat" data-print-part="acuan"></span></div>
+ <div class="report-note header-note" id="reportHeaderNote" data-print-part="header-note" hidden></div>
+ <table class="meta">
+  <tr><td><span class="editable-label" contenteditable="true" role="textbox" aria-label="Edit judul No. Laboratorium" spellcheck="false">No. Laboratorium</span></td><td>:</td><td><span id="m_lab" class="editable-value" contenteditable="true" role="textbox" aria-label="Edit No. Laboratorium" spellcheck="false"></span></td></tr>
+  <tr><td><span class="editable-label" contenteditable="true" role="textbox" aria-label="Edit judul Jenis Sampel" spellcheck="false">Jenis Sampel</span></td><td>:</td><td><span id="m_jenis" class="editable-value" contenteditable="true" role="textbox" aria-label="Edit Jenis Sampel" spellcheck="false"></span></td></tr>
+  <tr><td><span class="editable-label" contenteditable="true" role="textbox" aria-label="Edit judul Proyek / Pekerjaan" spellcheck="false">Proyek / Pekerjaan</span></td><td>:</td><td><span id="m_proyek" class="editable-value" contenteditable="true" role="textbox" aria-label="Edit Proyek / Pekerjaan" spellcheck="false"></span></td></tr>
+  <tr><td><span class="editable-label" contenteditable="true" role="textbox" aria-label="Edit judul Lokasi kalibrasi" spellcheck="false">Lokasi kalibrasi</span></td><td>:</td><td><span id="m_terima" class="editable-value" contenteditable="true" role="textbox" aria-label="Edit Lokasi kalibrasi" spellcheck="false"></span></td></tr>
+  <tr><td><span class="editable-label" contenteditable="true" role="textbox" aria-label="Edit judul Tgl Uji" spellcheck="false">Tgl Uji</span></td><td>:</td><td><span id="m_uji" class="editable-value" contenteditable="true" role="textbox" aria-label="Edit Tgl Uji" spellcheck="false"></span></td></tr>
+ </table>
+ <table class="dt report-table"><thead><tr><th style="width:7%">No.</th><th style="width:55%">Uraian pengujian</th><th>Satuan</th><th id="pointHead">Hasil</th></tr></thead><tbody id="tb"></tbody></table>
+ <p id="labNote" style="white-space:pre-line"></p><p id="chk" data-print-part="catatan"></p>
+ <div id="chart" data-print-part="grafik"></div>
+ <div class="rek" id="rek">
+  <div id="rekSummary" data-print-part="rekap"></div>
+  <div id="rekDetail" data-print-part="detail"></div>
+ </div>
+ <div class="report-note footer-note" id="reportFooterNote" data-print-part="footer-note" hidden></div>
+ <div class="sig" data-print-part="ttd">
+  <div class="sig-block">
+   <div class="sig-heading">Dikerjakan :</div>
+   <div class="sig-role">Teknisi</div>
+   <div class="sig-space" aria-hidden="true"></div>
+   <div class="sig-name"><span id="s_tek"></span></div>
+  </div>
+  <div class="sig-block">
+   <div class="sig-heading">Diperiksa :</div>
+   <div class="sig-role" id="s_jab"></div>
+   <div class="sig-space" aria-hidden="true"></div>
+   <div class="sig-name"><span id="s_koor"></span></div>
+  </div>
+ </div>
+</section>
+</main>
+
+<script>
+const $=id=>document.getElementById(id);
+const num=v=>{const x=parseFloat(String(v==null?'':v).replace(',','.'));return isFinite(x)?x:NaN};
+const f2=x=>isFinite(x)?x.toFixed(2):'–';
+let kop={n1:'PEMERINTAH PROVINSI NUSA TENGGARA BARAT',n2:'DINAS PEKERJAAN UMUM, PENATAAN RUANG, PERUMAHAN DAN KAWASAN PERMUKIMAN',n3:'BALAI BINA JASA KONSTRUKSI DAN PENGUJIAN MATERIAL',al:'Jl. Majapahit Nomor 8 Tlp. (0370) 627487\nMATARAM 83127',L:'',R:''};
+const LS='sandconeToolKop1';
+try{const k=JSON.parse(localStorage.getItem(LS)||'null');if(k)kop=Object.assign(kop,k)}catch(e){}
+const saveKop=()=>{try{localStorage.setItem(LS,JSON.stringify(kop))}catch(e){}};
+
+
+const rows=[['vol','Volume wadah kalibrasi (terukur)','cm³',1],['before','Massa alat + pasir sebelum pengisian','g',1],['after','Massa alat + sisa pasir setelah pengisian','g',1],['used','Massa pasir keluar','g'],['cb','Massa alat + pasir sebelum kalibrasi corong','g',1],['ca','Massa alat + sisa pasir setelah kalibrasi corong','g',1],['cone','Massa pasir pengisi corong dan pelat','g'],['sand','Massa pasir dalam wadah kalibrasi','g'],['density','Berat isi pasir kering (γd)','g/cm³']];
+const n=x=>String(x??'').trim()===''?NaN:Number(String(x).replace(',','.'));
+function build(){document.querySelector('.report-table thead tr').innerHTML='<th>No.</th><th style="width:43%">Uraian kalibrasi</th><th>Satuan</th><th>I</th><th>II</th><th>III</th><th>IV</th>';$('tb').innerHTML=rows.map(([k,l,u,input],j)=>`<tr><td>${j+1}</td><td class="align-left">${l}</td><td>${u}</td>${[0,1,2,3].map(i=>`<td>${input?`<input id="${k}${i}" inputmode="decimal" aria-label="${l} ${i+1}">`:`<span id="${k}${i}">–</span>`}</td>`).join('')}</tr>`).join('');$('tb').querySelectorAll('input').forEach(e=>e.oninput=calc);calc()}
+function calc(){let ds=[],cs=[],invalid=0;for(let i=0;i<4;i++){let v=k=>n($(k+i).value),a=v('before'),b=v('after'),c=v('cb'),d=v('ca'),vol=v('vol'),used=a>b&&b>=0?a-b:NaN,cone=c>d&&d>=0?c-d:NaN,sand=used>cone?used-cone:NaN,density=vol>0?sand/vol:NaN;for(let [k,x] of Object.entries({used,cone,sand,density}))$(k+i).textContent=Number.isFinite(x)?x.toFixed(k==='density'?3:2):'–';if(Number.isFinite(density)){ds.push(density);cs.push(cone)}else if(['vol','before','after','cb','ca'].some(k=>$(k+i).value.trim()))invalid++;}let avg=a=>a.reduce((s,x)=>s+x,0)/a.length; $('rekSummary').innerHTML='<h3>Rekapitulasi kalibrasi</h3>Jumlah ulangan lengkap: '+ds.length+'<br>Berat isi pasir rata-rata: <b>'+(ds.length?avg(ds).toFixed(3):'–')+' g/cm³</b><br>Massa pasir corong rata-rata: <b>'+(cs.length?avg(cs).toFixed(2):'–')+' g</b>'; $('rekDetail').textContent=ds.length>=3?'Periksa konsistensi ulangan sebelum menetapkan nilai kalibrasi.':'Lengkapi minimal tiga ulangan sebagai pengaturan form.';$('chk').textContent=invalid?'Ada '+invalid+' kolom belum lengkap atau tidak valid.':'';$('labNote').textContent='Nomor alat / lot pasir: '+($('alat').value||'–')+'\nCatatan: '+($('note').value||'–');$('chart').innerHTML='';$('r_mat').textContent='Acuan metode: SNI 2828:2011';}
+function refreshChartSize(){}
+$('alat').oninput=$('note').oninput=calc;
+/* ---------- identitas, kop ---------- */
+function sync(){
+ [['i_lab','m_lab'],['i_jenis','m_jenis'],['i_proyek','m_proyek'],['i_terima','m_terima'],['i_uji','m_uji'],['i_tek','s_tek'],['i_koor','s_koor'],['i_jab','s_jab']].forEach(([a,b])=>$(b).textContent=$(a).value||($(b).isContentEditable?'':'……………………'));
+ [['n1','r_n1'],['n2','r_n2'],['n3','r_n3'],['al','r_al']].forEach(([k,id])=>{$(id).textContent=kop[k]||'';$('k_'+k).value=kop[k]||''});
+ [['L','k_pL','k_dL','r_L'],['R','k_pR','k_dR','r_R']].forEach(([k,p,d,r])=>{const s=kop[k];[p,r].forEach(i=>{$(i).hidden=!s;if(s)$(i).src=s});$(d).hidden=!s});
+}
+['i_lab','i_jenis','i_proyek','i_terima','i_uji','i_tek','i_koor','i_jab'].forEach(id=>$(id).addEventListener('input',sync));
+['n1','n2','n3','al'].forEach(k=>$('k_'+k).addEventListener('input',e=>{kop[k]=e.target.value;saveKop();sync()}));
+[['L','k_fL','k_dL'],['R','k_fR','k_dR']].forEach(([k,f,d])=>{
+ $(f).addEventListener('change',e=>{const fl=e.target.files[0];if(!fl)return;const r=new FileReader();r.onload=()=>{kop[k]=r.result;saveKop();sync()};r.readAsDataURL(fl)});
+ $(d).addEventListener('click',()=>{kop[k]='';$(f).value='';saveKop();sync()});
+});
+$('bReset').onclick=()=>{$('alat').value='';$('note').value='';calc()};
+$('bClear').onclick=build;
+$('bTheme').addEventListener('click',()=>{const r=document.documentElement,d=r.dataset.theme==='dark'||(!r.dataset.theme&&matchMedia('(prefers-color-scheme:dark)').matches);r.dataset.theme=d?'light':'dark'});
+build();sync();
+for(const k of ['lab','jenis','proyek','terima','uji']){
+ const el=$('m_'+k);el.addEventListener('input',()=>{$('i_'+k).value=el.textContent;});
+}
+document.querySelectorAll('.meta [contenteditable]').forEach(el=>{
+ el.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();el.blur();}});
+ el.addEventListener('paste',e=>{e.preventDefault();document.execCommand('insertText',false,e.clipboardData.getData('text/plain').replace(/[\r\n]+/g,' '));});
+});
+// Gambar ulang saat ukuran kotak berubah, tanpa mengubah data dan perhitungan.
+if(typeof ResizeObserver!=='undefined') new ResizeObserver(refreshChartSize).observe($('chart'));
+window.addEventListener('afterprint',refreshChartSize);
+
+</script>
+<script>
+/* Pengaturan cetak: terpisah dari perhitungan gradasi. */
+(() => {
+ 'use strict';
+ const get = id => document.getElementById(id);
+ const sheet = get('sheet');
+ const options = [...document.querySelectorAll('[data-print-option]')];
+ const preview = get('printPreview');
+ const header = get('printHeaderNote');
+ const footer = get('printFooterNote');
+ const layout = {chartWidth:100,chartHeight:45,signatureGap:3,signatureSpace:11};
+ const properties = {chartWidth:'--chart-width',chartHeight:'--chart-height',signatureGap:'--signature-gap',signatureSpace:'--signature-space'};
+ const fit = get('fitA4');
+ const storageKey = 'kalibrasiPrintOptions_v1';
+
+ function load() {
+  try {
+   const saved = JSON.parse(localStorage.getItem(storageKey) || 'null');
+   if (!saved) return;
+   options.forEach(input => {
+    const value = saved.parts?.[input.dataset.printOption];
+    if (typeof value === 'boolean') input.checked = value;
+   });
+   if (typeof saved.preview === 'boolean') preview.checked = saved.preview;
+   if (typeof saved.header === 'string') header.value = saved.header;
+   if (typeof saved.footer === 'string') footer.value = saved.footer;
+   Object.keys(layout).forEach(id => {if (typeof saved.layout?.[id] === 'number' && Number.isFinite(saved.layout[id])) get(id).value = saved.layout[id];});
+   if (typeof saved.fitA4 === 'boolean') fit.checked = saved.fitA4;
+  } catch (_) { /* Tetap bekerja jika penyimpanan browser diblokir. */ }
+ }
+ function save() {
+  try {
+   localStorage.setItem(storageKey, JSON.stringify({
+    parts: Object.fromEntries(options.map(input => [input.dataset.printOption, input.checked])),
+    preview: preview.checked, header: header.value, footer: footer.value,
+    layout: Object.fromEntries(Object.keys(layout).map(id => [id, Number(get(id).value)])), fitA4: fit.checked
+   }));
+  } catch (_) {}
+ }
+ function updateNote(source, target) {
+  const value = source.value.trim();
+  target.textContent = value;
+  target.hidden = !value;
+ }
+ function apply(persist = true) {
+  options.forEach(input => sheet.classList.toggle('hide-' + input.dataset.printOption, !input.checked));
+  sheet.classList.toggle('preview-print', preview.checked);
+  updateNote(header, get('reportHeaderNote'));
+  updateNote(footer, get('reportFooterNote'));
+  Object.keys(layout).forEach(id => {
+   const value = Number(get(id).value), unit = id === 'chartWidth' ? '%' : 'mm';
+   sheet.style.setProperty(properties[id], value + unit);
+   get(id+'Value').textContent = value + (unit==='mm'?' ':'') + unit;
+  });
+  sheet.classList.toggle('fit-a4',fit.checked);
+  if (persist) save();
+ }
+ function preset(parts) {
+  options.forEach(input => { input.checked = parts === null || parts.includes(input.dataset.printOption); });
+  apply();
+ }
+ options.forEach(input => input.addEventListener('change', () => apply()));
+ preview.addEventListener('change', () => apply());
+ [header, footer].forEach(input => input.addEventListener('input', () => apply()));
+ Object.keys(layout).forEach(id => get(id).addEventListener('input', () => apply()));
+ fit.addEventListener('change', () => apply());
+ get('resetLayout').addEventListener('click', () => {Object.keys(layout).forEach(id => get(id).value = layout[id]);fit.checked=true;apply();});
+ get('printAll').addEventListener('click', () => preset(null));
+ get('printMinimal').addEventListener('click', () => preset(['judul','acuan','grafik']));
+
+ let previousTitle = null;
+ function restoreTitle() {
+  if (previousTitle !== null) { document.title = previousTitle; previousTitle = null; }
+ }
+ function printReport() {
+  apply();
+  previousTitle = document.title;
+  const material = 'Kalibrasi_Pasir';
+  const sample = (get('i_lab').value || 'sampel').replace(/[^\w-]+/g, '_');
+  document.title = material + '_' + sample;
+  try { window.print(); } finally { restoreTitle(); }
+ }
+ get('bPrint').addEventListener('click', printReport);
+ get('printNow').addEventListener('click', printReport);
+ window.addEventListener('beforeprint', () => {apply(false);refreshChartSize();});
+ window.addEventListener('afterprint', restoreTitle);
+ load();
+ apply(false);
+})();
+
+</script>
+
+
+</body>
+</html>
