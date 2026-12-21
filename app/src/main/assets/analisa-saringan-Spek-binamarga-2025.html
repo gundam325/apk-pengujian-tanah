@@ -173,7 +173,7 @@ svg text{font-family:Arial,sans-serif}
 .menu-panel[open]>summary{border-bottom:1px solid var(--bd)}
 .menu-panel>summary:focus-visible{outline:2px solid var(--ac);outline-offset:-3px}
 .menu-content{padding:12px 14px}
-</style></head>
+</style><style>@media screen{ :root{--bg:#eef3f7;--ac:#176579;--bd:#d1dce5} header.top{background:#123047;color:white;padding:20px 16px;margin-bottom:14px} header.top p{color:#c8dce6} .card{border-radius:14px;padding:16px;box-shadow:0 2px 8px #1230470b} .card h2{font-size:16px} button{min-height:44px} .card input:not([type=checkbox]):not([type=range]),.card select,.card textarea{min-height:44px;font-size:16px;max-width:100%} .grid>*{min-width:0} .sheet{max-width:100%} @media(max-width:600px){.grid{padding:0 10px 20px;gap:10px}.sheet{padding:12px}.dt input{min-width:52px;min-height:34px;font-size:14px}} }</style></head>
 <body>
 <header class="top noprint">
  <div><h1>Tools Analisa Saringan — Gradasi Agregat</h1>
@@ -424,7 +424,7 @@ function applySheet(name){
 }
 $('xl').addEventListener('change',e=>{
  const f=e.target.files[0];if(!f)return;
- if(typeof XLSX==='undefined'){$('xlMsg').textContent='Pustaka pembaca Excel belum termuat (perlu internet saat pertama membuka halaman).';return}
+ if(typeof XLSX==='undefined'){$('xlMsg').textContent='Pustaka Excel tidak tersedia dalam build APK.';return}
  const rd=new FileReader();
  rd.onload=()=>{try{
   wb=XLSX.read(new Uint8Array(rd.result),{type:'array'});
@@ -553,7 +553,7 @@ window.addEventListener('afterprint',refreshChartSize);
   const material = SP[cls].tab.replace(/\s/g, '_');
   const sample = (get('i_lab').value || 'sampel').replace(/[^\w-]+/g, '_');
   document.title = 'Gradasi_' + material + '_' + sample;
-  try { window.print(); } finally { restoreTitle(); }
+  try { if(window.SoilAndroid) SoilAndroid.printReport(); else window.print(); } finally { restoreTitle(); }
  }
  get('bPrint').addEventListener('click', printReport);
  get('printNow').addEventListener('click', printReport);
